@@ -1,17 +1,54 @@
-# [Track] week X assignment
-HackYourFuture <Track> week X assignment
-The Week X assignment for the HackYourFuture <TRACK> can be found at the following link: [TODO: Assignment url in the learning platform]
+# HYF Shop
 
+A simple Spring Boot REST API built as an **in-class exercise** for Week 9 of the Backend Track.
 
-## Implementation Instructions
+## 🚀 Getting Started
 
-Provide clear instructions on how trainees should implement the tasks.
+### Prerequisites
 
-### Task 1
-Instructions for Task 1
+- Java 25+
+- Maven
+- A running PostgreSQL instance
 
-### Task 2
-Instructions for Task 2
+### Database Setup
 
-...
+Run the provided `database.sql` file against your PostgreSQL database:
 
+```bash
+psql -U <your_user> -d <your_database> -f database.sql
+```
+
+This creates the `products` table, adds a GIN index on the `details` JSONB column, and inserts **115 sample products** across 7 categories.
+
+### Configuration
+
+Set the following environment variables before running:
+
+| Variable | Description |
+| --- | --- |
+| `DB_URL` | JDBC URL (e.g. `jdbc:postgresql://localhost:5432/hyfshop`) |
+| `DB_USERNAME` | PostgreSQL username |
+| `DB_PASSWORD` | PostgreSQL password |
+
+### Running
+
+```bash
+./mvnw spring-boot:run
+```
+
+The server starts on **port 8080**.
+
+## 📡 API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/products` | List all products |
+| `GET` | `/products/search?color=<color>` | Filter products by color |
+| `PUT` | `/products/{id}/size` | Set the size of a product |
+| `PUT` | `/products/{id}/image` | Upload a product image |
+| `DELETE` | `/products/{id}/image` | Remove a product image |
+
+## 🛠️ Tech Stack
+
+- **Java 25** · **Spring Boot 4.1.0** (Web MVC, JDBC)
+- **PostgreSQL** (via `JdbcClient`) · **Lombok**
